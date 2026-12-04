@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>80 يوم ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0710;
+            --card-bg: #150e20;
+            --neon-pink: #ff2a85;
+            --neon-purple: #9d4edd;
+            --text-main: #ffffff;
+            --text-muted: #b8a9c9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(157, 78, 221, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 42, 133, 0.3);
+            border-radius: 24px;
+            padding: 30px 25px;
+            box-shadow: 0 0 30px rgba(255, 42, 133, 0.15), inset 0 0 20px rgba(157, 78, 221, 0.05);
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 42, 133, 0.15);
+            color: var(--neon-pink);
+            border: 1px solid var(--neon-pink);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+        }
+
+        h1, h2 {
+            font-weight: 900;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 1.7rem; }
+        h2 { font-size: 1.35rem; color: #fff; }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            background: rgba(11, 7, 16, 0.8);
+            border: 1px solid rgba(157, 78, 221, 0.4);
+            border-radius: 14px;
+            padding: 14px 16px;
+            color: #fff;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 42, 133, 0.25);
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 42, 133, 0.35);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 42, 133, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .choice-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-approve {
+            flex: 1;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 42, 133, 0.35);
+        }
+
+        .btn-approve:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-decline {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-decline:hover {
+            border-color: rgba(255, 42, 133, 0.5);
+            color: #fff;
+            background: rgba(255, 42, 133, 0.12);
+        }
+
+        .step {
+            display: none;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+        }
+
+        /* مسجل الصوت */
+        .recorder-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px dashed rgba(255, 42, 133, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .rec-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: none;
+            background: var(--neon-pink);
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 42, 133, 0.6);
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .rec-btn.recording {
+            background: #ff0033;
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(255, 0, 51, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 51, 0); }
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 12px;
+            height: 38px;
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            transition: width 0.4s ease;
+        }
+
+        /* قلوب عائمة */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: var(--neon-pink);
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatUp 4s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-105vh) scale(1.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+    <div class="progress-bar" id="progressContainer" style="display:none;">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- شاشة البداية: الاسم -->
+    <div class="step active" id="step0">
+        <span class="badge">✨ 80 يوم سوا</span>
+        <h1>هلا والله.. منورة المكان 🤍</h1>
+        <p>بما إن الجو اليوم هدوء وما في سالفة، سويت لك هاللعبة الخفيفة على السريع.. اكتبي اسمك عشان نبدأ:</p>
+        <input type="text" id="userName" placeholder="اكتبي اسمك هنا..." autocomplete="off">
+        <button class="btn" onclick="startExperience()">ابدأ اللعب ✨</button>
+    </div>
+
+    <!-- 1 / 4: ذكريات الـ 80 يوم -->
+    <div class="step" id="step1">
+        <span class="badge">1 / 4 • ذكريات الـ 80 يوم</span>
+        <h2>وش أكثر شي شدك فيني أول ما تكلمنا؟ 👀</h2>
+        <p>بكل صراحة وبدون مجاملة، وش أول انطباع جاك عني؟</p>
+        <textarea id="ans1" placeholder="اكتبي إجابتك هنا..."></textarea>
+        <button class="btn" onclick="nextStep(1, 2)">التالي ⬅️</button>
+    </div>
+
+    <!-- 2 / 4: اسأليني أي سؤال -->
+    <div class="step" id="step2">
+        <span class="badge">2 / 4 • صراحة بدون حدود</span>
+        <h2>اسأليني أي سؤال ولازم أجاوب بصراحة 🔥</h2>
+        <p>اكتبي أي سؤال في خاطرك، وبأرد عليك في التيك توك أول ما أشوفه!</p>
+        <textarea id="ans2" placeholder="اكتبي سؤالك هنا..."></textarea>
+        <button class="btn" onclick="nextStep(2, 3)">التالي ⬅️</button>
+    </div>
+
+    <!-- 3 / 4: اعتراف سريع -->
+    <div class="step" id="step3">
+        <span class="badge">3 / 4 • اعتراف سريع</span>
+        <h2>اعترفي بشي سريع ما قد قلتيه لي 🤫</h2>
+        <p>أي شي.. موقف، شعور، أو سر صغير:</p>
+        <textarea id="ans3" placeholder="مساحتك الخاصة للاعتراف..."></textarea>
+        <button class="btn" onclick="nextStep(3, 4)">التالي ⬅️</button>
+    </div>
+
+    <!-- 4 / 4: رسالة من القلب -->
+    <div class="step" id="step4">
+        <span class="badge">4 / 4 • من القلب</span>
+        <h2>رسالة قصيرة من القلب 🤍</h2>
+        <p>كلمة حلوة أو شي ودك تقولينه لي بمناسبة الـ 80 يوم:</p>
+        <textarea id="ans4" placeholder="اكتبي رسالتك القصيرة..."></textarea>
+        <button class="btn" onclick="nextStep(4, 5)">انتهينا؟ باقي تحديات إضافية 🔥</button>
+    </div>
+
+    <!-- التحدي الإضافي 1 -->
+    <div class="step" id="step5">
+        <span class="badge">🔥 تحدي إضافي (1 / 3)</span>
+        <h2>تحدي 1: ابيك تكتبي لي تحدي أسويه الآن! ⚡</h2>
+        <p>اطلبي أي تحدي معقول وأنا قدها وبأنفذه الحين:</p>
+        <textarea id="chal1" placeholder="اكتبي التحدي اللي تبينه..."></textarea>
+        <button class="btn" onclick="nextStep(5, 6)">التحدي الثاني ⬅️</button>
+    </div>
+
+    <!-- التحدي الإضافي 2 -->
+    <div class="step" id="step6">
+        <span class="badge">❤️ تحدي إضافي (2 / 3)</span>
+        <h2>تحدي 2: اكتبي "احبكككككك" من قلب ❤️</h2>
+        <p>بدون تصريف، اكتبيها تحت عشان نروح لآخر خطوة:</p>
+        <input type="text" id="chal2" placeholder="اكتبي احبكككككك هنا...">
+        <button class="btn" onclick="checkLoveChallenge()">التحدي الأخير ⬅️</button>
+    </div>
+
+    <!-- شاشة الموافقة قبل التحدي الثالث -->
+    <div class="step" id="step7">
+        <span class="badge">🎙️ تحدي 3 (الصوت ولا الصورة)</span>
+        <h2>🎙️ تحدي 3 (الصوت ولا الصورة)</h2>
+        <p>تحدي صوتي أو صورة عشوائية (إذا تبغين طبعاً.. يا هنا صوت أو في التيك توك).. موافقة؟</p>
+        <div class="choice-row">
+            <button class="btn-approve" id="approveBtn" onclick="acceptChallenge3()">موافقة ✅</button>
+            <button class="btn-decline" id="declineBtn" onclick="declineChallenge3()">غير موافق ❌</button>
+        </div>
+    </div>
+
+    <!-- شاشة تنفيذ التحدي الثالث (عند الموافقة) -->
+    <div class="step" id="step8">
+        <span class="badge">🎙️ تحدي إضافي (3 / 3)</span>
+        <h2>سجلي صوتك أو اكتبي ملاحظة ✨</h2>
+        <p>تقدرين تسجلين صوتك الحين ويوصلني مباشرة، أو ترسلين لي فويس/صورة عشوائية في التيك توك!</p>
+        
+        <div class="recorder-box">
+            <button class="rec-btn" id="recordBtn" onclick="toggleRecording()">🎙️</button>
+            <div id="recStatus" style="font-size: 0.9rem; color: var(--text-muted);">اضغطي على المايك لبدء التسجيل</div>
+            <audio id="audioPlayback" controls style="display:none;"></audio>
+        </div>
+
+        <input type="text" id="chal3Note" placeholder="ملاحظة (مثلاً: برسلك في التيك توك / أو سجلته فوق)">
+        <button class="btn" id="finalSubmitBtn" onclick="submitAll('approved')">إرسال كل الإجابات 🚀</button>
+    </div>
+
+    <!-- شاشة النهاية -->
+    <div class="step" id="step9">
+        <span class="badge">✅ تم الإرسال بنجاح</span>
+        <h1>وصلتني كل إجاباتك! 🤍✨</h1>
+        <p>شكراً على وقتك الحلو، الحين بروح أشوف كل شي كتبتيه وأرد عليك في التيك توك 😉</p>
+        <button class="btn" onclick="spawnHearts(25)">احتفال بالـ 80 يوم 🎉</button>
+    </div>
+</div>
+
+<script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    let userData = {
+        name: "",
+        ans1: "",
+        ans2: "",
+        ans3: "",
+        ans4: "",
+        chal1: "",
+        chal2: ""
+    };
+
+    // متغيرات تسجيل الصوت
+    let mediaRecorder;
+    let audioChunks = [];
+    let audioBlob = null;
+    let isRecording = false;
+
+    function shakeCard() {
+        const card = document.getElementById('mainCard');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+    }
+
+    function updateProgress(stepNum) {
+        const container = document.getElementById('progressContainer');
+        const fill = document.getElementById('progressFill');
+        if (stepNum === 0 || stepNum === 9) {
+            container.style.display = 'none';
+        } else {
+            container.style.display = 'block';
+            fill.style.width = ((stepNum / 7) * 100) + '%';
+        }
+    }
+
+    function showStep(stepNum) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + stepNum).classList.add('active');
+        updateProgress(stepNum);
+    }
+
+    // إشعار دخول فوري للديسكورد فور كتابة الاسم
+    async function startExperience() {
+        const nameInput = document.getElementById('userName').value.trim();
+        if (!nameInput) {
+            shakeCard();
+            return;
+        }
+        userData.name = nameInput;
+        spawnHearts(10);
+        showStep(1);
+
+        try {
+            await fetch(WEBHOOK_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    embeds: [{
+                        title: "🚨 تنبيه دخول جديد للموقع!",
+                        description: `**الاسم:** ${userData.name}\nدخلت الموقع الحين وبدأت تجاوب 👀✨`,
+                        color: 16722565,
+                        timestamp: new Date().toISOString()
+                    }]
+                })
+            });
+        } catch (e) {
+            console.error("Webhook error:", e);
+        }
+    }
+
+    function nextStep(current, next) {
+        if (current === 1) {
+            const val = document.getElementById('ans1').value.trim();
+            if (!val) return shakeCard();
+            userData.ans1 = val;
+        } else if (current === 2) {
+            const val = document.getElementById('ans2').value.trim();
+            if (!val) return shakeCard();
+            userData.ans2 = val;
+        } else if (current === 3) {
+            const val = document.getElementById('ans3').value.trim();
+            if (!val) return shakeCard();
+            userData.ans3 = val;
+        } else if (current === 4) {
+            const val = document.getElementById('ans4').value.trim();
+            if (!val) return shakeCard();
+            userData.ans4 = val;
+            spawnHearts(12);
+        } else if (current === 5) {
+            const val = document.getElementById('chal1').value.trim();
+            if (!val) return shakeCard();
+            userData.chal1 = val;
+        }
+        showStep(next);
+    }
+
+    // تحدي كلمة أحبك
+    function checkLoveChallenge() {
+        const val = document.getElementById('chal2').value.trim();
+        if (!val.includes("احبك") && !val.includes("أحبك")) {
+            shakeCard();
+            alert("لازم تكتبين كلمة احبكككككك من قلب 😉❤️");
+            return;
+        }
+        userData.chal2 = val;
+        spawnHearts(20);
+        showStep(7);
+    }
+
+    // موافقة على تحدي 3
+    function acceptChallenge3() {
+        showStep(8);
+    }
+
+    // غير موافق على تحدي 3 -> إرسال فوري للديسكورد مع عبارة "الشخص غير موافق"
+    async function declineChallenge3() {
+        document.getElementById('approveBtn').disabled = true;
+        document.getElementById('declineBtn').disabled = true;
+        document.getElementById('declineBtn').innerText = "جاري الإرسال...";
+        await submitAll('declined');
+    }
+
+    // تسجيل الصوت
+    async function toggleRecording() {
+        const btn = document.getElementById('recordBtn');
+        const status = document.getElementById('recStatus');
+        const playback = document.getElementById('audioPlayback');
+
+        if (!isRecording) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    playback.src = audioUrl;
+                    playback.style.display = 'block';
+                    status.innerText = "تم حفظ التسجيل! تقدرين تسمعينه أو تعيدينه 🎧";
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                btn.classList.add('recording');
+                btn.innerText = "⏹️";
+                status.innerText = "جاري التسجيل... اضغطي للإيقاف 🔴";
+                playback.style.display = 'none';
+            } catch (err) {
+                alert("تعذر الوصول للمايكروفون، تأكدي من إعطاء الصلاحية للمتصفح أو ارسليه في التيك توك 🤍");
+            }
+        } else {
+            mediaRecorder.stop();
+            isRecording = false;
+            btn.classList.remove('recording');
+            btn.innerText = "🎙️";
+        }
+    }
+
+    // إرسال كل البيانات للديسكورد
+    async function submitAll(mode) {
+        const submitBtn = document.getElementById('finalSubmitBtn');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerText = "جاري الإرسال... ⏳";
+        }
+
+        let chal3Value = "";
+        if (mode === 'declined') {
+            chal3Value = "الشخص غير موافق";
+        } else {
+            const note = document.getElementById('chal3Note').value.trim();
+            if (audioBlob && note) {
+                chal3Value = `موافق — مرفق ملف صوتي 🎧 + ملاحظة: ${note}`;
+            } else if (audioBlob) {
+                chal3Value = "موافق — مرفق ملف صوتي 🎧";
+            } else if (note) {
+                chal3Value = `موافق — ${note}`;
+            } else {
+                chal3Value = "موافق (لم يضف صوت أو ملاحظة في الموقع)";
+            }
+        }
+
+        const embedPayload = {
+            embeds: [{
+                title: `💌 إجابات جديدة من: ${userData.name} (ذكرى 80 يوم)`,
+                color: 10309341,
+                fields: [
+                    { name: "1 / 4 • ذكريات الـ 80 يوم", value: userData.ans1 || "-" },
+                    { name: "2 / 4 • سؤالها لك (للرد في التيك توك)", value: userData.ans2 || "-" },
+                    { name: "3 / 4 • اعتراف سريع", value: userData.ans3 || "-" },
+                    { name: "4 / 4 • رسالة قصيرة من القلب", value: userData.ans4 || "-" },
+                    { name: "⚡ تحدي 1 (تحدي تسويه الآن)", value: userData.chal1 || "-" },
+                    { name: "❤️ تحدي 2", value: userData.chal2 || "-" },
+                    { name: "🎙️ تحدي 3 (الصوت ولا اي صوره عشوائيه)", value: chal3Value }
+                ],
+                timestamp: new Date().toISOString()
+            }]
+        };
+
+        try {
+            const formData = new FormData();
+            formData.append("payload_json", JSON.stringify(embedPayload));
+
+            if (mode === 'approved' && audioBlob) {
+                formData.append("file", audioBlob, `voice_${userData.name}.webm`);
+            }
+
+            await fetch(WEBHOOK_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            spawnHearts(30);
+            showStep(9);
+        } catch (error) {
+            alert("صار خطأ بسيط في الإرسال، جربي مرة ثانية.");
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "إرسال كل الإجابات 🚀";
+            }
+            const decBtn = document.getElementById('declineBtn');
+            const appBtn = document.getElementById('approveBtn');
+            if (decBtn) {
+                decBtn.disabled = false;
+                decBtn.innerText = "غير موافق ❌";
+            }
+            if (appBtn) appBtn.disabled = false;
+        }
+    }
+
+    // تأثير القلوب العائمة
+    function spawnHearts(count) {
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerText = Math.random() > 0.5 ? '❤️' : '✨';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4500);
+            }, i * 100);
+        }
+    }
+</script>
+
+</body>
+</html>
